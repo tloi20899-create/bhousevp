@@ -1,0 +1,89 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quản lý B-HOUSE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#eef1f6;color:#08204f}
+main,header{max-width:1100px;margin:auto;padding:16px}header{position:sticky;top:0;background:#eef1f6;display:flex;gap:12px;align-items:center;z-index:2}header b{flex:1}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #b8c2d6;width:100%}button{width:auto;cursor:pointer;background:#fff}
+.go{background:#08204f;color:#fff}nav{display:flex;flex-wrap:wrap;gap:8px}nav .on{background:#08204f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;padding:8px;border-radius:12px;display:grid;gap:6px;align-content:start}
+.drop{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed #8ea0c4;border-radius:8px;cursor:pointer;overflow:hidden;min-height:70px;padding:4px}
+.card .drop{aspect-ratio:1}.drop img{width:100%;height:100%;object-fit:cover}.drop.over{background:#cfe0ff}[hidden]{display:none!important}
+</style></head><body>
+<main id="login"><h2>Quản lý B-HOUSE</h2><p><input id="pw" type="password" placeholder="Mật khẩu"></p><button class="go" id="enter">Đăng nhập</button></main>
+<div id="app" hidden><header><b id="status"></b><button class="go" id="save">Lưu lên web</button></header><main>
+<nav id="tabs"></nav><div id="view"></div></main></div>
+<script>
+const $ = id => document.getElementById(id);
+let data, head, tab = 0, images = [], preview = {}, busy = 0, dirty = false;
+const say = t => { $('status').textContent = t; };
+const changed = () => { dirty = true; say('Có thay đổi chưa lưu'); };
+onbeforeunload = e => { if (dirty) e.preventDefault(); };
+async function api(body) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'x-password': encodeURIComponent($('pw').value) }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({ error: 'Máy chủ lỗi ' + r.status }));
+  if (!r.ok) throw new Error(d.error);
+  return d;
+}
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function field(obj, key, placeholder) { return el('input', { value: obj[key] || '', placeholder, oninput: e => { obj[key] = e.target.value; changed(); } }); }
+async function upload(file) {
+  busy++; say('Đang tải ảnh...');
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const c = el('canvas', { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) }), x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.82);
+    const { sha } = await api({ action: 'image', content: url.split(',')[1] });
+    const path = `/images/${Date.now().toString(36)}-${sha.slice(0, 8)}.jpg`;
+    images.push({ path, sha }); preview[path] = url; changed();
+    return path;
+  } catch (e) { alert('Không tải được ảnh: ' + e.message); }
+  finally { busy--; }
+}
+function drop(content, done, multiple) {
+  const pick = el('input', { type: 'file', accept: 'image/*', multiple, hidden: true });
+  const box = el('div', { className: 'drop' }, content);
+  const take = async files => { for (const f of [...files]) { const p = await upload(f); if (p) done(p, f); } render(); };
+  pick.onchange = () => take(pick.files);
+  box.onclick = () => pick.click();
+  box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
+  box.ondragleave = () => box.classList.remove('over');
+  box.ondrop = e => { e.preventDefault(); box.classList.remove('over'); take(e.dataTransfer.files); };
+  return el('div', { style: 'display:contents' }, box, pick);
+}
+const pic = src => el('img', { src: preview[src] || src });
+const remove = (list, i) => el('button', { textContent: 'Xóa', onclick: () => { if (confirm('Xóa mục này?')) { list.splice(i, 1); changed(); render(); } } });
+function render() {
+  const names = [...data.categories.map(c => c.name), 'Ảnh đầu trang', 'Thông tin cửa hàng'];
+  $('tabs').replaceChildren(...names.map((n, i) => el('button', { textContent: n, className: i === tab ? 'on' : '', onclick: () => { tab = i; render(); } })));
+  const cat = data.categories[tab], grid = el('div', { className: 'grid' });
+  if (cat) {
+    const list = cat.products;
+    list.forEach((p, i) => grid.append(el('div', { className: 'card' },
+      drop(p.img ? pic(p.img) : 'Kéo ảnh vào đây hoặc bấm chọn', path => { p.img = path; }),
+      field(p, 'name', 'Tên sản phẩm'), field(p, 'price', 'Giá, ví dụ 95.000đ / bao'), remove(list, i))));
+    $('view').replaceChildren(el('p', {}, drop('Kéo nhiều ảnh vào đây để thêm nhiều sản phẩm mới', (path, f) => list.push({ name: f.name.replace(/\.[^.]+$/, ''), price: '', img: path }), true)),
+      grid, el('button', { textContent: 'Thêm sản phẩm', onclick: () => { list.push({ name: '', price: '', img: '' }); changed(); render(); } }));
+  } else if (tab === data.categories.length) {
+    data.banners.forEach((b, i) => grid.append(el('div', { className: 'card' }, el('div', { className: 'drop' }, pic(b)), remove(data.banners, i))));
+    $('view').replaceChildren(el('p', {}, drop('Kéo ảnh mới vào đây', path => data.banners.push(path), true)), grid);
+  } else {
+    $('view').replaceChildren(...[['phone', 'Số điện thoại hiển thị'], ['zalo', 'Số Zalo (viết liền)'], ['address', 'Địa chỉ']].map(([k, l]) => el('p', {}, el('label', {}, l, field(data.shop, k, l)))));
+  }
+}
+$('enter').onclick = async () => {
+  try { ({ data, head } = await api({ action: 'load' })); $('login').hidden = true; $('app').hidden = false; render(); }
+  catch (e) { alert(e.message); }
+};
+$('pw').onkeydown = e => { if (e.key === 'Enter') $('enter').click(); };
+$('save').onclick = async () => {
+  if (busy) return alert('Ảnh đang tải, chờ một chút.');
+  $('save').disabled = true; say('Đang lưu...');
+  try {
+    const used = JSON.stringify(data);
+    ({ head } = await api({ action: 'save', head, data, images: images.filter(i => used.includes(i.path)) }));
+    images = []; dirty = false; say('Đã lưu. Web cập nhật sau 1–2 phút.');
+  } catch (e) { say('Chưa lưu được'); alert(e.message); }
+  $('save').disabled = false;
+};
+</script></body></html>

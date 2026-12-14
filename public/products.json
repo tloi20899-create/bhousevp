@@ -1,0 +1,185 @@
+{
+ "shop": {
+  "phone": "0886 809 599",
+  "zalo": "0886809599",
+  "address": "Vĩnh Ninh, Đạo Trù, Vĩnh Phúc"
+ },
+ "categories": [
+  {
+   "id": "vat-lieu",
+   "name": "Vật liệu xây dựng",
+   "products": [
+    {
+     "name": "Xi măng",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Sắt thép xây dựng",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Cát, đá",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch xây",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Sơn và chống thấm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Tấm lợp, tôn",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Ống nước và phụ kiện",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Dây điện",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Trần, vách thạch cao",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Bột trét tường",
+     "price": "",
+     "img": ""
+    }
+   ]
+  },
+  {
+   "id": "ve-sinh",
+   "name": "Thiết bị vệ sinh",
+   "products": [
+    {
+     "name": "Bồn cầu",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Lavabo và tủ chậu",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Sen tắm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Vòi nước",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Bồn tắm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Phụ kiện phòng tắm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gương phòng tắm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Bình nóng lạnh",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Chậu rửa bát",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Bồn tiểu",
+     "price": "",
+     "img": ""
+    }
+   ]
+  },
+  {
+   "id": "gach",
+   "name": "Gạch ốp lát",
+   "products": [
+    {
+     "name": "Gạch lát nền",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch ốp tường",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch nhà tắm",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch sân vườn",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Đá trang trí",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Keo dán và keo chà ron",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch vân gỗ",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch vân đá",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch trang trí",
+     "price": "",
+     "img": ""
+    },
+    {
+     "name": "Gạch cầu thang",
+     "price": "",
+     "img": ""
+    }
+   ]
+  }
+ ],
+ "banners": [
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120544_94be5de4-0f4f-494c-bb78-c532290040a6.png&w=1920&q=85",
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120601_5c6e4705-b992-4227-9dff-9b000351c283.png&w=1920&q=85",
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120619_7bc65416-a3d7-4e8c-9929-743f233378fe.png&w=1920&q=85",
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120627_b40a97b0-c5fa-408c-a77e-dc8fa44f8584.png&w=1920&q=85",
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120635_515cde41-2dc6-48ce-a236-088a5bc74ca8.png&w=1920&q=85",
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120645_5a1170c6-145b-477b-abd2-f8620acccd8d.png&w=1920&q=85"
+ ]
+}
